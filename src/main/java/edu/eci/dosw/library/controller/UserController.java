@@ -1,5 +1,8 @@
 package edu.eci.dosw.library.controller;
 
+import edu.eci.dosw.library.dto.UserRequestDTO;
+import edu.eci.dosw.library.dto.UserResponseDTO;
+import edu.eci.dosw.library.mapper.UserMapper;
 import edu.eci.dosw.library.model.User;
 import edu.eci.dosw.library.service.UserService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -17,26 +20,32 @@ import java.util.List;
 public class UserController {
 
     private final UserService userService;
+    private final UserMapper userMapper;
 
-    public UserController(UserService userService) {
+    public UserController(UserService userService, UserMapper userMapper) {
         this.userService = userService;
+        this.userMapper = userMapper;
     }
 
     @PostMapping
     @Operation(summary = "Registrar un usuario")
-    public ResponseEntity<User> registerUser(@Valid @RequestBody User user) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(userService.registerUser(user));
+    public ResponseEntity<UserResponseDTO> registerUser(@Valid @RequestBody UserRequestDTO dto) {
+        User user = userService.registerUser(userMapper.toModel(dto));
+        return ResponseEntity.status(HttpStatus.CREATED).body(userMapper.toDTO(user));
     }
 
     @GetMapping
     @Operation(summary = "Obtener todos los usuarios")
-    public ResponseEntity<List<User>> getAllUsers() {
-        return ResponseEntity.ok(userService.getAllUsers());
+    public ResponseEntity<List<UserResponseDTO>> getAllUsers() {
+        List<UserResponseDTO> result = userService.getAllUsers().stream()
+                .map(userMapper::toDTO)
+                .toList();
+        return ResponseEntity.ok(result);
     }
 
     @GetMapping("/{id}")
     @Operation(summary = "Obtener un usuario por ID")
-    public ResponseEntity<User> getUserById(@PathVariable String id) {
-        return ResponseEntity.ok(userService.getUserById(id));
+    public ResponseEntity<UserResponseDTO> getUserById(@PathVariable String id) {
+        return ResponseEntity.ok(userMapper.toDTO(userService.getUserById(id)));
     }
 }

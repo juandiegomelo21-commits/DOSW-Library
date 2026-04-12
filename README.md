@@ -1,4 +1,4 @@
-# 📚 DOSW-Library
+# DOSW-Library
 
 Sistema de gestión de biblioteca desarrollado con Spring Boot como parte del laboratorio S08 de DOSW Company.
 
@@ -6,25 +6,29 @@ Sistema de gestión de biblioteca desarrollado con Spring Boot como parte del la
 
 ## Tecnologías utilizadas
 
-- Java 21
-- Spring Boot 4.0.0
-- Maven
-- Lombok
-- Swagger / SpringDoc OpenAPI 2.8.6
-- JUnit 5 + Mockito
-- JaCoCo (cobertura de pruebas)
-- SonarQube (análisis estático)
+| Tecnología | Versión |
+|:-----------|:--------|
+| Java | 21 |
+| Spring Boot | 4.0.0 |
+| Maven | - |
+| Lombok | - |
+| SpringDoc OpenAPI (Swagger) | 2.8.6 |
+| JUnit 5 + Mockito | - |
+| JaCoCo | 0.8.12 |
+| SonarQube Plugin | 5.0.0.4389 |
 
 ---
 
 ## Cómo ejecutar el proyecto
+
 ```bash
-git clone https://github.com/TU_USUARIO/DOSW-Library.git
+git clone https://github.com/juandiegomelo21-commits/DOSW-Library.git
 cd DOSW-Library
 mvn spring-boot:run
 ```
 
 Una vez iniciado, abre Swagger en el navegador:
+
 ```
 http://localhost:8080/swagger-ui.html
 ```
@@ -32,11 +36,15 @@ http://localhost:8080/swagger-ui.html
 ---
 
 ## Ejecutar pruebas y cobertura
+
 ```bash
 # Correr todas las pruebas
 mvn test
 
-# Abrir reporte de cobertura
+# Generar reporte JaCoCo
+mvn jacoco:report
+
+# Abrir reporte (Windows)
 start target/site/jacoco/index.html
 ```
 
@@ -47,28 +55,73 @@ start target/site/jacoco/index.html
 ### Books — `/api/books`
 
 | Método | Endpoint | Descripción |
-|---|---|---|
+|:-------|:---------|:------------|
 | GET | `/api/books` | Obtener todos los libros |
-| GET | `/api/books/{id}` | Obtener libro por ID |
-| POST | `/api/books?copies=N` | Agregar un libro |
-| PATCH | `/api/books/{id}/availability` | Actualizar disponibilidad |
+| GET | `/api/books/{bookId}` | Obtener libro por ID |
+| POST | `/api/books` | Agregar un libro |
+| PUT | `/api/books/{bookId}/availability` | Actualizar copias disponibles |
 
 ### Users — `/api/users`
 
 | Método | Endpoint | Descripción |
-|---|---|---|
+|:-------|:---------|:------------|
 | GET | `/api/users` | Obtener todos los usuarios |
-| GET | `/api/users/{id}` | Obtener usuario por ID |
+| GET | `/api/users/{userId}` | Obtener usuario por ID |
 | POST | `/api/users` | Registrar un usuario |
 
 ### Loans — `/api/loans`
 
 | Método | Endpoint | Descripción |
-|---|---|---|
+|:-------|:---------|:------------|
 | GET | `/api/loans` | Obtener todos los préstamos |
+| GET | `/api/loans/{loanId}` | Obtener préstamo por ID |
 | POST | `/api/loans` | Crear un préstamo |
-| PATCH | `/api/loans/{id}/return` | Devolver un libro |
-| GET | `/api/loans/user/{userId}` | Préstamos por usuario |
+| PUT | `/api/loans/{loanId}/return` | Devolver un libro |
+
+---
+
+## Estructura del proyecto
+
+```
+src/main/java/edu/eci/dosw/library/
+├── controller/
+│   ├── BookController.java
+│   ├── UserController.java
+│   ├── LoanController.java
+│   ├── GlobalExceptionHandler.java
+│   └── dto/
+│       ├── BookDTO.java
+│       ├── UserDTO.java
+│       └── LoanDTO.java
+├── core/
+│   ├── model/
+│   │   ├── Book.java
+│   │   ├── User.java
+│   │   └── Loan.java
+│   ├── service/
+│   │   ├── IBookService.java
+│   │   ├── IUserService.java
+│   │   ├── ILoanService.java
+│   │   ├── BookService.java
+│   │   ├── UserService.java
+│   │   └── LoanService.java
+│   ├── exception/
+│   │   ├── BookNotAvailableException.java
+│   │   ├── UserNotFoundException.java
+│   │   └── LoanLimitExceededException.java
+│   └── util/
+│       ├── ValidationUtil.java
+│       ├── IdGeneratorUtil.java
+│       └── DateUtil.java
+└── persistence/
+    ├── BookRepository.java
+    ├── UserRepository.java
+    ├── LoanRepository.java
+    └── inmemory/
+        ├── InMemoryBookRepository.java
+        ├── InMemoryUserRepository.java
+        └── InMemoryLoanRepository.java
+```
 
 ---
 
@@ -76,69 +129,40 @@ start target/site/jacoco/index.html
 
 ### Diagrama general de componentes
 
-<!-- Pega aquí la imagen del diagrama general -->
+![](/docs/componentes.png)
 
 ### Diagrama específico de componentes
 
-<!-- Pega aquí la imagen del diagrama específico -->
+![](/docs/especifico.png)
 
 ### Diagrama de clases
 
-<!-- Pega aquí la imagen del diagrama de clases -->
+![](/docs/bases.png)
 
 ---
 
 ## Evidencias
 
-### Swagger UI funcionando
+### Swagger UI
 
-<!-- Captura de Swagger con los endpoints -->
+![](/docs/swager.png)
 
 ### Ejecución de pruebas
 
-<!-- Captura del resultado de mvn test -->
+<!-- imagen aqui -->
 
-### Cobertura JaCoCo
-
-<!-- Captura del reporte de cobertura -->
 
 ### Análisis estático SonarQube
 
-<!-- Captura del análisis de SonarQube -->
-
+![](docs/sonar.png)
 ---
 
 ## Resultados de cobertura
 
 | Paquete | Instrucciones | Branches |
-|---|---|---|
-| service | 100% | 92% |
+|:--------|:-------------|:---------|
+| core/service | 100% | 92% |
 | controller | 100% | n/a |
-| model | 100% | n/a |
-| util | 100% | 83% |
+| core/model | 100% | n/a |
+| core/util | 100% | 83% |
 | **Total** | **89%** | **90%** |
-
----
-
-## Estructura del proyecto
-```
-src/main/java/edu/eci/dosw/library/
-├── controller/
-│   ├── BookController.java
-│   ├── UserController.java
-│   └── LoanController.java
-├── service/
-│   ├── BookService.java
-│   ├── UserService.java
-│   └── LoanService.java
-├── model/
-│   ├── Book.java
-│   ├── User.java
-│   └── Loan.java
-├── util/
-│   ├── ValidationUtil.java
-│   └── LibraryProperties.java
-└── exception/
-    ├── BookNotAvailableException.java
-    └── GlobalExceptionHandler.java
-```

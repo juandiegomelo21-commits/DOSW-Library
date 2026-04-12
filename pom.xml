@@ -16,10 +16,14 @@
 	<groupId>edu.eci.dosw</groupId>
 	<artifactId>DOSW-Library</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>DOSW-Library</name>
+    <packaging>pom</packaging>
+    <name>DOSW-Library</name>
 	<description>Sistema de Biblioteca - DOSW Company</description>
+    <modules>
+        <module>docs</module>
+    </modules>
 
-	<properties>
+    <properties>
 		<java.version>21</java.version>
 	</properties>
 
